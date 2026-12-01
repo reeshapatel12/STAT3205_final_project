@@ -13,15 +13,17 @@ CREATE TABLE event_types (
 );
 
 CREATE TABLE states (
-    state_fips INTEGER PRIMARY KEY,
-    state TEXT NOT NULL UNIQUE
+    state_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    state_fips INTEGER,
+    state TEXT NOT NULL UNIQUE,
+    location_type TEXT NOT NULL
 );
 
 CREATE TABLE events (
     event_id INTEGER PRIMARY KEY,
     episode_id INTEGER,
     type_id INTEGER NOT NULL,
-    state_fips INTEGER NOT NULL,
+    state_id INTEGER NOT NULL,
     begin_date_time TEXT NOT NULL,
     end_date_time TEXT NOT NULL,
     cz_timezone TEXT,
@@ -43,7 +45,7 @@ CREATE TABLE events (
     event_narrative TEXT,
     FOREIGN KEY (episode_id) REFERENCES episodes (episode_id),
     FOREIGN KEY (type_id) REFERENCES event_types (type_id),
-    FOREIGN KEY (state_fips) REFERENCES states (state_fips)
+    FOREIGN KEY (state_id) REFERENCES states (state_id)
 );
 
 CREATE TABLE fatalities (

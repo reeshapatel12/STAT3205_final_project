@@ -55,15 +55,15 @@ CREATE TABLE IF NOT EXISTS fatalities (
     fatality_date TEXT,
     fatality_age INTEGER,
     fatality_sex NVARCHAR(1),
-    fatality_location NVARCHAR(2),
+    fatality_location TEXT,
     FOREIGN KEY (event_id) REFERENCES events (event_id)
 );
 
 CREATE TABLE IF NOT EXISTS locations (
     location_id INTEGER PRIMARY KEY AUTOINCREMENT,
     event_id INTEGER NOT NULL,
-    lat REAL,
-    lon REAL,
+    latitude REAL,
+    longitude REAL,
     location TEXT,
     azimuth TEXT,
     range REAL,

@@ -2,24 +2,24 @@
 PRAGMA foreign_keys = ON;
 
 -- create table schema
-CREATE TABLE episodes (
+CREATE TABLE IF NOT EXISTS episodes (
     episode_id INTEGER PRIMARY KEY,
     episode_narrative TEXT
 );
 
-CREATE TABLE event_types (
+CREATE TABLE IF NOT EXISTS event_types (
     type_id INTEGER PRIMARY KEY AUTOINCREMENT,
     event_type TEXT NOT NULL UNIQUE
 );
 
-CREATE TABLE states (
+CREATE TABLE IF NOT EXISTS states (
     state_id INTEGER PRIMARY KEY AUTOINCREMENT,
     state_fips INTEGER,
     state TEXT NOT NULL UNIQUE,
     location_type TEXT NOT NULL
 );
 
-CREATE TABLE events (
+CREATE TABLE IF NOT EXISTS events (
     event_id INTEGER PRIMARY KEY,
     episode_id INTEGER,
     type_id INTEGER NOT NULL,
@@ -48,7 +48,7 @@ CREATE TABLE events (
     FOREIGN KEY (state_id) REFERENCES states (state_id)
 );
 
-CREATE TABLE fatalities (
+CREATE TABLE IF NOT EXISTS fatalities (
     fatality_id INTEGER PRIMARY KEY,
     event_id INTEGER NOT NULL,
     fatality_type NVARCHAR(1),
@@ -59,7 +59,7 @@ CREATE TABLE fatalities (
     FOREIGN KEY (event_id) REFERENCES events (event_id)
 );
 
-CREATE TABLE locations (
+CREATE TABLE IF NOT EXISTS locations (
     location_id INTEGER PRIMARY KEY AUTOINCREMENT,
     event_id INTEGER NOT NULL,
     lat REAL,

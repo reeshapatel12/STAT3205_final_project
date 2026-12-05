@@ -19,14 +19,7 @@ GROUP BY t.event_type, season ORDER BY t.event_type, season;
 
 -- Damage- and fatality-related queries
 
--- 3. How does storm severity affect damages?
-
--- 3a. For storms with magnitude, what is the total damage for each magnitude type and level?
-SELECT t.event_type, e.magnitude, e.magnitude_type, SUM(COALESCE(damage_property, 0) + COALESCE(damage_crops, 0)) AS total_damage
-FROM events e JOIN event_types t ON e.type_id = t.type_id WHERE e.magnitude IS NOT NULL
-GROUP BY t.event_type, e.magnitude_type, e.magnitude ORDER BY total_damage DESC;
-
--- 3b. For tornados, what are the damages for different levels of intensity as measured by the Fujita scale?
+-- 3. For tornados, what are the damages for different levels of intensity as measured by the Fujita scale?
 SELECT t.event_type, e.tor_f_scale, SUM(COALESCE(damage_property, 0) + COALESCE(damage_crops, 0)) AS total_damage
 FROM events e JOIN event_types t ON e.type_id = t.type_id WHERE t.event_type = "Tornado" 
 GROUP BY t.event_type, e.tor_f_scale ORDER BY e.tor_f_scale;
@@ -51,14 +44,14 @@ JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.typ
 GROUP BY t.event_type ORDER BY fatalities DESC;
 
 -- 6. What is the average number of fatalities per storm per event type (for storms with fatalities)?
-    SELECT t.event_type, AVG(storm_fatality_counts.fatal_count) AS avg_fatal 
-    FROM (
-        SELECT e.event_id, e.type_id, COUNT(f.fatality_id) AS fatal_count 
-        FROM events e JOIN fatalities f on e.event_id = f.event_id
-        GROUP BY e.event_id, e.type_id
-    ) AS storm_fatality_counts 
-    JOIN event_types t on storm_fatality_counts.type_id = t.type_id
-    GROUP BY t.event_type ORDER BY avg_fatal DESC;
+SELECT t.event_type, AVG(storm_fatality_counts.fatal_count) AS avg_fatal 
+FROM (
+    SELECT e.event_id, e.type_id, COUNT(f.fatality_id) AS fatal_count 
+    FROM events e JOIN fatalities f on e.event_id = f.event_id
+    GROUP BY e.event_id, e.type_id
+) AS storm_fatality_counts 
+JOIN event_types t on storm_fatality_counts.type_id = t.type_id
+GROUP BY t.event_type ORDER BY avg_fatal DESC;
 
 
 

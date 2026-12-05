@@ -1,16 +1,3 @@
-/* At least six correct, commented queries with the required JOINs, GROUP BYs, and subquery (9). 
-Parameterized lookup function, with no SQL built by pasting strings together (3).
-Two indexes, with EXPLAIN QUERY PLAN output before and after (3). */
-
-/* 
-INCLUDE:
-and one subquery
-- write one function (in Python or R) that lets a user look up events by a value they
-supply (for example, a state, a county, or an event type) using a parameterized query;
-- create at least two indexes, and use EXPLAIN QUERY PLAN on one query, before and after the index, 
-to show that the index is used.
-*/
-
 -- Event-related queries
 
 -- 1. What is the frequency of each event type per year over the 5-year period from 2010-2014?
@@ -24,9 +11,11 @@ CASE WHEN strftime("%m", e.begin_date_time) IN ("12", "01", "02") THEN "winter"
      WHEN strftime("%m", e.begin_date_time) IN ("03", "04", "05") THEN "spring"
      WHEN strftime("%m", e.begin_date_time) IN ("06", "07", "08") THEN "summer"
      WHEN strftime("%m", e.begin_date_time) IN ("09", "10", "11") THEN "fall"
-     END AS season
+     END AS season, COUNT(*) AS event_frequency
 FROM events e JOIN event_types t ON e.type_id = t.type_id
 GROUP BY t.event_type, season ORDER BY t.event_type, season;
+
+
 
 -- Damage- and casualty-related queries
 
@@ -40,24 +29,61 @@ GROUP BY t.event_type, e.magnitude_type, e.magnitude ORDER BY total_damage DESC;
 -- 3b. For tornados, how do different intensity levels, using the Fujita scale, affect damages?
 SELECT t.event_type, e.tor_f_scale, SUM(COALESCE(damage_property, 0) + COALESCE(damage_crops, 0)) AS total_damage
 FROM events e JOIN event_types t ON e.type_id = t.type_id WHERE t.event_type = "Tornado" 
-ORDER BY e.tor_f_scale;
+GROUP BY e.tor_f_scale ORDER BY e.tor_f_scale;
 
 -- 4. What is the impact of event types on the type of damages?
 SELECT t.event_type, SUM(damage_property) AS total_damage_property, SUM(damage_crops) AS total_damage_crops
 FROM events e JOIN event_types t ON e.type_id = t.type_id
 GROUP BY t.event_type ORDER BY t.event_type;
 
--- 5. How does the magnitude casualties vary by event type?
+-- 5. How does the amount of casualties vary by event type?
+EXPLAIN QUERY PLAN 
+SELECT t.event_type, COUNT(*) AS casualties FROM fatalities f
+JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
+GROUP BY t.event_type ORDER BY casualties DESC;
 
--- 6. How does the length of a storm affect the resulting damages or casualties?
+CREATE INDEX IF NOT EXISTS idx_events_type_id on events(type_id);
+
+EXPLAIN QUERY PLAN
+SELECT t.event_type, COUNT(*) AS casualties FROM fatalities f
+JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
+GROUP BY t.event_type ORDER BY casualties DESC;
+
+-- 6. Wnat is the average number of fatalities per storm type?
+    SELECT t.event_type, AVG(fatal_count) AS avg_fatal 
+    FROM (
+        SELECT t.event_type, COUNT(f.fatality_id) AS fatal_count FROM fatalities f
+        JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
+        GROUP BY t.event_type
+    ) AS fatal_counts GROUP BY t.event_type ORDER BY avg_fatal DESC;
+
+-- 7. How does the length of a storm (in days) affect the resulting damages or casualties?
+SELECT julianday(e.end_date_time) - julianday(e.begin_date_time) AS storm_length_days,
+       SUM(COALESCE(damage_property, 0) + COALESCE(damage_crops, 0)) AS total_damage,
+       COUNT(f.fatality_id) AS casualties
+FROM events e JOIN event_types t ON e.type_id = t.type_id LEFT JOIN fatalities f ON e.event_id = f.event_id
+GROUP BY storm_length_days ORDER BY storm_length_days;
+
 
 
 -- Location-related queries
 
--- 7. Which events are more common in certain locations
+-- 8. Which events are more common in US states, territories, or in bodies of water
+SELECT s.location_type, t.event_type, COUNT(*) AS event_frequency FROM events e 
+JOIN event_types t ON e.type_id = t.type_id JOIN states s ON e.state_id = s.state_id
+GROUP BY s.location_type, t.event_type;
 
--- 7a. Which events are more common in specific US regions (east, west, north, south)
+-- 9. Where were people when they died and does it depend on the event type?
+EXPLAIN QUERY PLAN
+SELECT t.event_type, f.fatality_location, COUNT(*) AS fatality_count FROM fatalities f 
+JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
+GROUP BY t.event_type, f.fatality_location ORDER BY fatality_count DESC;
 
--- 7b. Which events are more common in US states, territories, or in bodies of water
+CREATE INDEX IF NOT EXISTS idx_fatalities_event_id ON fatalities(event_id);
+CREATE INDEX IF NOT EXISTS idx_fatalities_location ON fatalities(fatality_location);
+CREATE INDEX IF NOT EXISTS idx_events_type_id ON events(type_id);
 
--- 8. Where were people when they died and does it depend on the event type?
+EXPLAIN QUERY PLAN
+SELECT t.event_type, f.fatality_location, COUNT(*) AS fatality_count FROM fatalities f 
+JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
+GROUP BY t.event_type, f.fatality_location ORDER BY fatality_count DESC;

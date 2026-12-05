@@ -26,7 +26,7 @@ SELECT t.event_type, e.magnitude, e.magnitude_type, SUM(COALESCE(damage_property
 FROM events e JOIN event_types t ON e.type_id = t.type_id WHERE e.magnitude IS NOT NULL
 GROUP BY t.event_type, e.magnitude_type, e.magnitude ORDER BY total_damage DESC;
 
--- 3b. For tornados, how do different intensity levels, using the Fujita scale, affect damages?
+-- 3b. For tornados, what are the damages for different levels of intensity as measured by the Fujita scale?
 SELECT t.event_type, e.tor_f_scale, SUM(COALESCE(damage_property, 0) + COALESCE(damage_crops, 0)) AS total_damage
 FROM events e JOIN event_types t ON e.type_id = t.type_id WHERE t.event_type = "Tornado" 
 GROUP BY e.tor_f_scale ORDER BY e.tor_f_scale;
@@ -36,7 +36,7 @@ SELECT t.event_type, SUM(damage_property) AS total_damage_property, SUM(damage_c
 FROM events e JOIN event_types t ON e.type_id = t.type_id
 GROUP BY t.event_type ORDER BY t.event_type;
 
--- 5. How does the amount of casualties vary by event type?
+-- 5. What is the amount of casualties by each event type (using scan and index)?
 EXPLAIN QUERY PLAN 
 SELECT t.event_type, COUNT(*) AS casualties FROM fatalities f
 JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
@@ -57,7 +57,7 @@ GROUP BY t.event_type ORDER BY casualties DESC;
         GROUP BY t.event_type
     ) AS fatal_counts GROUP BY t.event_type ORDER BY avg_fatal DESC;
 
--- 7. How does the length of a storm (in days) affect the resulting damages or casualties?
+-- 7. What are the damages and casualties for storms of different lengths?
 SELECT julianday(e.end_date_time) - julianday(e.begin_date_time) AS storm_length_days,
        SUM(COALESCE(damage_property, 0) + COALESCE(damage_crops, 0)) AS total_damage,
        COUNT(f.fatality_id) AS casualties
@@ -68,7 +68,7 @@ GROUP BY storm_length_days ORDER BY storm_length_days;
 
 -- Location-related queries
 
--- 8. Which events are more common in US states, territories, or in bodies of water
+-- 8. What is the frequency of each event type in US states, territories, and in bodies of water?
 SELECT s.location_type, t.event_type, COUNT(*) AS event_frequency FROM events e 
 JOIN event_types t ON e.type_id = t.type_id JOIN states s ON e.state_id = s.state_id
 GROUP BY s.location_type, t.event_type;

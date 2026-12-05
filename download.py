@@ -27,7 +27,7 @@ def main():
             urllib.request.urlretrieve(file_url, save_path)
             downloads.append(filename)
             print(f"downloaded: {filename}")
-            with open("files_downloaded.txt", "w") as f:
+            with open("files_downloaded.txt", "a") as f:
                 f.write(f"{filename}\n")
 
 if __name__ == "__main__":

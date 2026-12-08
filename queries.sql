@@ -30,15 +30,6 @@ FROM events e JOIN event_types t ON e.type_id = t.type_id
 GROUP BY t.event_type ORDER BY t.event_type;
 
 -- 5. What is the amount of fatalities by each event type (using scan and index)?
-EXPLAIN QUERY PLAN 
-SELECT t.event_type, COUNT(*) AS fatalities FROM fatalities f
-JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
-GROUP BY t.event_type ORDER BY fatalities DESC;
-
-CREATE INDEX IF NOT EXISTS idx_events_type_id on events(type_id);
-CREATE INDEX IF NOT EXISTS idx_fatalities_event_id on fatalities(event_id);
-
-EXPLAIN QUERY PLAN
 SELECT t.event_type, COUNT(*) AS fatalities FROM fatalities f
 JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
 GROUP BY t.event_type ORDER BY fatalities DESC;
@@ -63,18 +54,6 @@ JOIN event_types t ON e.type_id = t.type_id JOIN states s ON e.state_id = s.stat
 GROUP BY s.location_type, t.event_type;
 
 -- 8. Where were people when they died and does it depend on the event type?
-EXPLAIN QUERY PLAN
 SELECT t.event_type, f.fatality_location, COUNT(*) AS fatality_count FROM fatalities f 
 JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
 GROUP BY t.event_type, f.fatality_location ORDER BY fatality_count DESC;
-
-CREATE INDEX IF NOT EXISTS idx_fatalities_event_id ON fatalities(event_id);
-CREATE INDEX IF NOT EXISTS idx_fatalities_location ON fatalities(fatality_location);
-CREATE INDEX IF NOT EXISTS idx_events_type_id ON events(type_id);
-
-EXPLAIN QUERY PLAN
-SELECT t.event_type, f.fatality_location, COUNT(*) AS fatality_count FROM fatalities f 
-JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
-GROUP BY t.event_type, f.fatality_location ORDER BY fatality_count DESC;
-
--- Parameterized query function is defined in the analysis notebook

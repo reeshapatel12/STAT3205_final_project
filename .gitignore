@@ -1,6 +1,6 @@
 # raw extracted data
-data/*.csv.gz
-data/*.csv
+data/raw_data/*.csv.gz
+data/raw_data/*.csv
 
 # sqlite database
 *.db

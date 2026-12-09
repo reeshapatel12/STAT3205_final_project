@@ -1,0 +1,41 @@
+,event_type,avg_fatal
+0,Debris Flow,9.8
+1,Tornado,4.587209302325581
+2,Coastal Flood,3.6923076923076925
+3,Lake-Effect Snow,2.8
+4,Excessive Heat,2.1893491124260356
+5,Wildfire,2.1
+6,High Wind,1.7142857142857142
+7,Hail,1.6666666666666667
+8,Dust Storm,1.625
+9,Dense Fog,1.5555555555555556
+10,Heat,1.5154639175257731
+11,Storm Surge/Tide,1.5
+12,Marine Thunderstorm Wind,1.5
+13,Blizzard,1.4375
+14,Flash Flood,1.4364640883977902
+15,Marine Strong Wind,1.4285714285714286
+16,Flood,1.3425925925925926
+17,High Surf,1.2857142857142858
+18,Heavy Rain,1.2553191489361701
+19,Sneakerwave,1.25
+20,Heavy Snow,1.2307692307692308
+21,Winter Weather,1.1927710843373494
+22,Winter Storm,1.1875
+23,Thunderstorm Wind,1.1845238095238095
+24,Freezing Fog,1.1666666666666667
+25,Extreme Cold/Wind Chill,1.1666666666666667
+26,Avalanche,1.160919540229885
+27,Cold/Wind Chill,1.1592920353982301
+28,Ice Storm,1.1428571428571428
+29,Rip Current,1.130890052356021
+30,Tropical Storm,1.125
+31,Strong Wind,1.123076923076923
+32,Lightning,1.0851063829787233
+33,Tsunami,1.0
+34,Marine High Wind,1.0
+35,Hurricane (Typhoon),1.0
+36,Frost/Freeze,1.0
+37,Dust Devil,1.0
+38,Dense Smoke,1.0
+39,Astronomical Low Tide,1.0

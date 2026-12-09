@@ -1,0 +1,224 @@
+,event_type,fatality_location,fatality_count
+0,Tornado,Permanent Home,311
+1,Winter Weather,Vehicle/Towed Trailer,246
+2,Rip Current,In Water,215
+3,Excessive Heat,Permanent Home,201
+4,Tornado,Mobile/Trailer Home,199
+5,Heat,Permanent Home,128
+6,Flash Flood,Vehicle/Towed Trailer,127
+7,Avalanche,Outside/Open Areas,98
+8,Tornado,Unknown,78
+9,Cold/Wind Chill,Outside/Open Areas,76
+10,Winter Storm,Vehicle/Towed Trailer,72
+11,Heat,Outside/Open Areas,70
+12,Tornado,Permanent Structure,70
+13,Lightning,Outside/Open Areas,65
+14,Flood,Vehicle/Towed Trailer,64
+15,Excessive Heat,Unknown,62
+16,Tornado,Vehicle/Towed Trailer,58
+17,Excessive Heat,Outside/Open Areas,52
+18,Flash Flood,In Water,50
+19,Thunderstorm Wind,Vehicle/Towed Trailer,49
+20,Flood,In Water,48
+21,High Wind,Permanent Home,48
+22,Heat,Vehicle/Towed Trailer,45
+23,Heavy Snow,Vehicle/Towed Trailer,44
+24,Debris Flow,Unknown,42
+25,High Surf,In Water,39
+26,Heavy Rain,Vehicle/Towed Trailer,37
+27,Dense Fog,Vehicle/Towed Trailer,35
+28,Cold/Wind Chill,Permanent Home,34
+29,Lightning,Under Tree,34
+30,High Wind,Outside/Open Areas,32
+31,Wildfire,Outside/Open Areas,32
+32,Winter Storm,Outside/Open Areas,32
+33,Blizzard,Outside/Open Areas,31
+34,Winter Weather,Outside/Open Areas,31
+35,Thunderstorm Wind,Mobile/Trailer Home,28
+36,Thunderstorm Wind,Outside/Open Areas,27
+37,Flash Flood,Outside/Open Areas,25
+38,Strong Wind,Vehicle/Towed Trailer,24
+39,Coastal Flood,Permanent Home,22
+40,Flash Flood,Camping,22
+41,Heat,Unknown,21
+42,Excessive Heat,Permanent Structure,20
+43,Thunderstorm Wind,Permanent Home,20
+44,Blizzard,Vehicle/Towed Trailer,19
+45,Heat,Permanent Structure,18
+46,High Wind,Vehicle/Towed Trailer,18
+47,Tornado,Church,18
+48,Tornado,Outside/Open Areas,18
+49,Flash Flood,Other,16
+50,Ice Storm,Vehicle/Towed Trailer,16
+51,Blizzard,Unknown,15
+52,Excessive Heat,Vehicle/Towed Trailer,15
+53,Lightning,Permanent Home,15
+54,Freezing Fog,Vehicle/Towed Trailer,14
+55,Thunderstorm Wind,Camping,14
+56,Thunderstorm Wind,Under Tree,14
+57,Wildfire,Vehicle/Towed Trailer,14
+58,Dust Storm,Vehicle/Towed Trailer,13
+59,Marine Strong Wind,In Water,13
+60,Tornado,Long Span Roof,13
+61,Cold/Wind Chill,Unknown,12
+62,Extreme Cold/Wind Chill,Outside/Open Areas,12
+63,Heavy Snow,Outside/Open Areas,12
+64,Strong Wind,In Water,12
+65,Tornado,Business,12
+66,Coastal Flood,Unknown,11
+67,High Surf,Boating,11
+68,Thunderstorm Wind,Boating,11
+69,Thunderstorm Wind,Heavy Equipment/Construction,11
+70,Winter Weather,Other,11
+71,Sneakerwave,In Water,10
+72,Strong Wind,Outside/Open Areas,10
+73,Wildfire,Permanent Home,10
+74,Coastal Flood,Outside/Open Areas,9
+75,Flood,Outside/Open Areas,9
+76,Flood,Permanent Home,9
+77,High Wind,Unknown,9
+78,Excessive Heat,Mobile/Trailer Home,8
+79,Flash Flood,Permanent Home,8
+80,High Wind,Under Tree,8
+81,Thunderstorm Wind,Unknown,8
+82,Lake-Effect Snow,Outside/Open Areas,7
+83,Lightning,Boating,7
+84,Lightning,In Water,7
+85,Strong Wind,Boating,7
+86,Strong Wind,Under Tree,7
+87,Thunderstorm Wind,Permanent Structure,7
+88,Tornado,School,7
+89,Heavy Rain,In Water,6
+90,Winter Weather,Unknown,6
+91,Cold/Wind Chill,Permanent Structure,5
+92,Debris Flow,Outside/Open Areas,5
+93,Extreme Cold/Wind Chill,Permanent Home,5
+94,Flash Flood,Mobile/Trailer Home,5
+95,Heavy Rain,Outside/Open Areas,5
+96,Heavy Rain,Unknown,5
+97,Heavy Snow,Permanent Home,5
+98,Lightning,Heavy Equipment/Construction,5
+99,Lightning,Vehicle/Towed Trailer,5
+100,Winter Storm,Permanent Home,5
+101,Flash Flood,Boating,4
+102,Flood,Boating,4
+103,Flood,Heavy Equipment/Construction,4
+104,Heat,Other,4
+105,Marine Thunderstorm Wind,Boating,4
+106,Thunderstorm Wind,In Water,4
+107,Tropical Storm,In Water,4
+108,Tropical Storm,Permanent Home,4
+109,Dense Fog,Other,3
+110,Excessive Heat,Heavy Equipment/Construction,3
+111,Excessive Heat,Other,3
+112,Flood,Unknown,3
+113,Hail,Other,3
+114,Heat,Mobile/Trailer Home,3
+115,Lake-Effect Snow,Permanent Home,3
+116,Lightning,Ball Field,3
+117,Lightning,Permanent Structure,3
+118,Lightning,Unknown,3
+119,Marine Strong Wind,Boating,3
+120,Storm Surge/Tide,In Water,3
+121,Strong Wind,Permanent Home,3
+122,Strong Wind,Permanent Structure,3
+123,Thunderstorm Wind,Other,3
+124,Tornado,Other,3
+125,Tropical Storm,Unknown,3
+126,Wildfire,Unknown,3
+127,Avalanche,Long Span Roof,2
+128,Blizzard,Permanent Home,2
+129,Coastal Flood,In Water,2
+130,Coastal Flood,Vehicle/Towed Trailer,2
+131,Cold/Wind Chill,Vehicle/Towed Trailer,2
+132,Dense Fog,Outside/Open Areas,2
+133,Excessive Heat,Camping,2
+134,Excessive Heat,In Water,2
+135,Flash Flood,Permanent Structure,2
+136,Flood,Mobile/Trailer Home,2
+137,Frost/Freeze,Vehicle/Towed Trailer,2
+138,Hail,Vehicle/Towed Trailer,2
+139,Heat,In Water,2
+140,Heavy Rain,Boating,2
+141,Heavy Rain,Other,2
+142,High Surf,Other,2
+143,High Surf,Outside/Open Areas,2
+144,High Wind,In Water,2
+145,Ice Storm,Mobile/Trailer Home,2
+146,Ice Storm,Outside/Open Areas,2
+147,Ice Storm,Permanent Home,2
+148,Lake-Effect Snow,Vehicle/Towed Trailer,2
+149,Lightning,Camping,2
+150,Lightning,Golfing,2
+151,Marine High Wind,In Water,2
+152,Marine Strong Wind,Other,2
+153,Marine Strong Wind,Unknown,2
+154,Marine Thunderstorm Wind,In Water,2
+155,Storm Surge/Tide,Permanent Home,2
+156,Strong Wind,Other,2
+157,Thunderstorm Wind,Long Span Roof,2
+158,Tropical Storm,Outside/Open Areas,2
+159,Tropical Storm,Under Tree,2
+160,Tropical Storm,Vehicle/Towed Trailer,2
+161,Wildfire,Mobile/Trailer Home,2
+162,Winter Storm,Mobile/Trailer Home,2
+163,Winter Weather,In Water,2
+164,Astronomical Low Tide,In Water,1
+165,Avalanche,Permanent Home,1
+166,Blizzard,In Water,1
+167,Blizzard,Permanent Structure,1
+168,Coastal Flood,Mobile/Trailer Home,1
+169,Coastal Flood,Permanent Structure,1
+170,Cold/Wind Chill,Camping,1
+171,Cold/Wind Chill,Mobile/Trailer Home,1
+172,Debris Flow,Other,1
+173,Debris Flow,Permanent Home,1
+174,Dense Fog,Boating,1
+175,Dense Fog,Unknown,1
+176,Dense Smoke,Vehicle/Towed Trailer,1
+177,Dust Devil,Outside/Open Areas,1
+178,Excessive Heat,Ball Field,1
+179,Excessive Heat,Boating,1
+180,Extreme Cold/Wind Chill,Mobile/Trailer Home,1
+181,Extreme Cold/Wind Chill,Other,1
+182,Extreme Cold/Wind Chill,Unknown,1
+183,Extreme Cold/Wind Chill,Vehicle/Towed Trailer,1
+184,Flash Flood,Unknown,1
+185,Flood,Business,1
+186,Flood,Other,1
+187,Heat,Ball Field,1
+188,Heat,Camping,1
+189,Heat,Heavy Equipment/Construction,1
+190,Heavy Rain,Camping,1
+191,Heavy Rain,Permanent Home,1
+192,Heavy Snow,In Water,1
+193,Heavy Snow,Long Span Roof,1
+194,Heavy Snow,Under Tree,1
+195,High Wind,Camping,1
+196,High Wind,Golfing,1
+197,High Wind,Heavy Equipment/Construction,1
+198,Hurricane (Typhoon),Unknown,1
+199,Ice Storm,Under Tree,1
+200,Ice Storm,Unknown,1
+201,Lake-Effect Snow,Other,1
+202,Lake-Effect Snow,Permanent Structure,1
+203,Lightning,Church,1
+204,Lightning,School,1
+205,Rip Current,Outside/Open Areas,1
+206,Storm Surge/Tide,Vehicle/Towed Trailer,1
+207,Strong Wind,Ball Field,1
+208,Strong Wind,Camping,1
+209,Strong Wind,Golfing,1
+210,Strong Wind,Mobile/Trailer Home,1
+211,Strong Wind,Unknown,1
+212,Thunderstorm Wind,Golfing,1
+213,Tornado,Camping,1
+214,Tornado,Under Tree,1
+215,Tropical Storm,Permanent Structure,1
+216,Tsunami,Outside/Open Areas,1
+217,Wildfire,Other,1
+218,Wildfire,Permanent Structure,1
+219,Winter Storm,Camping,1
+220,Winter Storm,Permanent Structure,1
+221,Winter Storm,Unknown,1
+222,Winter Weather,Permanent Home,1

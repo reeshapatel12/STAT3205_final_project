@@ -1,0 +1,182 @@
+,event_type,season,event_frequency
+0,Astronomical Low Tide,fall,8
+1,Astronomical Low Tide,spring,40
+2,Astronomical Low Tide,summer,1
+3,Astronomical Low Tide,winter,160
+4,Avalanche,fall,13
+5,Avalanche,spring,51
+6,Avalanche,winter,114
+7,Blizzard,fall,229
+8,Blizzard,spring,554
+9,Blizzard,winter,2868
+10,Coastal Flood,fall,249
+11,Coastal Flood,spring,181
+12,Coastal Flood,summer,96
+13,Coastal Flood,winter,161
+14,Cold/Wind Chill,fall,114
+15,Cold/Wind Chill,spring,275
+16,Cold/Wind Chill,summer,1
+17,Cold/Wind Chill,winter,1810
+18,Debris Flow,fall,41
+19,Debris Flow,spring,122
+20,Debris Flow,summer,117
+21,Debris Flow,winter,84
+22,Dense Fog,fall,995
+23,Dense Fog,spring,484
+24,Dense Fog,summer,277
+25,Dense Fog,winter,1542
+26,Dense Smoke,spring,3
+27,Dense Smoke,summer,4
+28,Dense Smoke,winter,4
+29,Drought,fall,6730
+30,Drought,spring,4868
+31,Drought,summer,6507
+32,Drought,winter,5024
+33,Dust Devil,fall,6
+34,Dust Devil,spring,33
+35,Dust Devil,summer,22
+36,Dust Storm,fall,56
+37,Dust Storm,spring,164
+38,Dust Storm,summer,105
+39,Dust Storm,winter,40
+40,Excessive Heat,fall,113
+41,Excessive Heat,spring,5
+42,Excessive Heat,summer,4266
+43,Excessive Heat,winter,1
+44,Extreme Cold/Wind Chill,fall,36
+45,Extreme Cold/Wind Chill,spring,248
+46,Extreme Cold/Wind Chill,winter,3281
+47,Flash Flood,fall,2698
+48,Flash Flood,spring,4314
+49,Flash Flood,summer,9335
+50,Flash Flood,winter,1122
+51,Flood,fall,1499
+52,Flood,spring,4575
+53,Flood,summer,3617
+54,Flood,winter,1751
+55,Freezing Fog,fall,4
+56,Freezing Fog,winter,172
+57,Frost/Freeze,fall,1041
+58,Frost/Freeze,spring,1670
+59,Frost/Freeze,summer,100
+60,Frost/Freeze,winter,659
+61,Funnel Cloud,fall,235
+62,Funnel Cloud,spring,660
+63,Funnel Cloud,summer,1042
+64,Funnel Cloud,winter,85
+65,Hail,fall,4494
+66,Hail,spring,29623
+67,Hail,summer,25731
+68,Hail,winter,1375
+69,Heat,fall,184
+70,Heat,spring,79
+71,Heat,summer,4429
+72,Heavy Rain,fall,1288
+73,Heavy Rain,spring,1369
+74,Heavy Rain,summer,3064
+75,Heavy Rain,winter,484
+76,Heavy Snow,fall,1398
+77,Heavy Snow,spring,2130
+78,Heavy Snow,summer,2
+79,Heavy Snow,winter,8882
+80,High Surf,fall,501
+81,High Surf,spring,559
+82,High Surf,summer,228
+83,High Surf,winter,777
+84,High Wind,fall,3677
+85,High Wind,spring,4716
+86,High Wind,summer,657
+87,High Wind,winter,6219
+88,Hurricane (Typhoon),fall,4
+89,Hurricane (Typhoon),summer,47
+90,Hurricane (Typhoon),winter,8
+91,Ice Storm,fall,95
+92,Ice Storm,spring,93
+93,Ice Storm,winter,1272
+94,Lake-Effect Snow,fall,136
+95,Lake-Effect Snow,spring,30
+96,Lake-Effect Snow,winter,631
+97,Lakeshore Flood,fall,6
+98,Lakeshore Flood,spring,24
+99,Lakeshore Flood,summer,11
+100,Lightning,fall,336
+101,Lightning,spring,632
+102,Lightning,summer,2127
+103,Lightning,winter,94
+104,Marine Dense Fog,summer,2
+105,Marine Hail,fall,10
+106,Marine Hail,spring,69
+107,Marine Hail,summer,104
+108,Marine Hail,winter,2
+109,Marine High Wind,fall,99
+110,Marine High Wind,spring,33
+111,Marine High Wind,summer,19
+112,Marine High Wind,winter,46
+113,Marine Hurricane/Typhoon,summer,13
+114,Marine Lightning,fall,1
+115,Marine Strong Wind,fall,26
+116,Marine Strong Wind,spring,26
+117,Marine Strong Wind,summer,5
+118,Marine Strong Wind,winter,10
+119,Marine Thunderstorm Wind,fall,1222
+120,Marine Thunderstorm Wind,spring,1647
+121,Marine Thunderstorm Wind,summer,4061
+122,Marine Thunderstorm Wind,winter,717
+123,Marine Tropical Storm,fall,6
+124,Marine Tropical Storm,summer,10
+125,Rip Current,fall,54
+126,Rip Current,spring,85
+127,Rip Current,summer,164
+128,Rip Current,winter,14
+129,Seiche,fall,5
+130,Seiche,spring,9
+131,Seiche,summer,3
+132,Seiche,winter,6
+133,Sleet,fall,8
+134,Sleet,spring,7
+135,Sleet,winter,77
+136,Sneakerwave,fall,4
+137,Sneakerwave,summer,1
+138,Sneakerwave,winter,3
+139,Storm Surge/Tide,fall,46
+140,Storm Surge/Tide,spring,1
+141,Storm Surge/Tide,summer,122
+142,Storm Surge/Tide,winter,6
+143,Strong Wind,fall,1273
+144,Strong Wind,spring,1249
+145,Strong Wind,summer,181
+146,Strong Wind,winter,2066
+147,Thunderstorm Wind,fall,8987
+148,Thunderstorm Wind,spring,18659
+149,Thunderstorm Wind,summer,49471
+150,Thunderstorm Wind,winter,4398
+151,Tornado,fall,853
+152,Tornado,spring,3329
+153,Tornado,summer,1860
+154,Tornado,winter,659
+155,Tropical Depression,fall,41
+156,Tropical Depression,spring,10
+157,Tropical Depression,summer,46
+158,Tropical Storm,fall,226
+159,Tropical Storm,spring,45
+160,Tropical Storm,summer,549
+161,Tropical Storm,winter,4
+162,Tsunami,spring,13
+163,Tsunami,summer,5
+164,Tsunami,winter,8
+165,Waterspout,fall,260
+166,Waterspout,spring,172
+167,Waterspout,summer,459
+168,Waterspout,winter,44
+169,Wildfire,fall,401
+170,Wildfire,spring,560
+171,Wildfire,summer,889
+172,Wildfire,winter,197
+173,Winter Storm,fall,1309
+174,Winter Storm,spring,3556
+175,Winter Storm,summer,6
+176,Winter Storm,winter,11281
+177,Winter Weather,fall,1980
+178,Winter Weather,spring,2965
+179,Winter Weather,summer,13
+180,Winter Weather,winter,15004

@@ -1,0 +1,73 @@
+,location_type,event_type,event_frequency
+0,body of water,Marine Dense Fog,2
+1,body of water,Marine Hail,185
+2,body of water,Marine High Wind,197
+3,body of water,Marine Hurricane/Typhoon,13
+4,body of water,Marine Lightning,1
+5,body of water,Marine Strong Wind,67
+6,body of water,Marine Thunderstorm Wind,7647
+7,body of water,Marine Tropical Storm,16
+8,body of water,Waterspout,935
+9,state,Astronomical Low Tide,208
+10,state,Avalanche,178
+11,state,Blizzard,3651
+12,state,Coastal Flood,675
+13,state,Cold/Wind Chill,2200
+14,state,Debris Flow,295
+15,state,Dense Fog,3298
+16,state,Dense Smoke,11
+17,state,Drought,23128
+18,state,Dust Devil,61
+19,state,Dust Storm,365
+20,state,Excessive Heat,4385
+21,state,Extreme Cold/Wind Chill,3565
+22,state,Flash Flood,17087
+23,state,Flood,11215
+24,state,Freezing Fog,176
+25,state,Frost/Freeze,3470
+26,state,Funnel Cloud,2018
+27,state,Hail,61205
+28,state,Heat,4692
+29,state,Heavy Rain,6094
+30,state,Heavy Snow,12412
+31,state,High Surf,2046
+32,state,High Wind,15268
+33,state,Hurricane (Typhoon),47
+34,state,Ice Storm,1460
+35,state,Lake-Effect Snow,797
+36,state,Lakeshore Flood,41
+37,state,Lightning,3179
+38,state,Rip Current,295
+39,state,Seiche,23
+40,state,Sleet,92
+41,state,Sneakerwave,8
+42,state,Storm Surge/Tide,175
+43,state,Strong Wind,4762
+44,state,Thunderstorm Wind,81451
+45,state,Tornado,6698
+46,state,Tropical Depression,97
+47,state,Tropical Storm,752
+48,state,Tsunami,19
+49,state,Wildfire,2021
+50,state,Winter Storm,16152
+51,state,Winter Weather,19962
+52,territory,Astronomical Low Tide,1
+53,territory,Coastal Flood,12
+54,territory,Debris Flow,69
+55,territory,Drought,1
+56,territory,Flash Flood,382
+57,territory,Flood,227
+58,territory,Funnel Cloud,4
+59,territory,Hail,18
+60,territory,Heavy Rain,111
+61,territory,High Surf,19
+62,territory,High Wind,1
+63,territory,Hurricane (Typhoon),12
+64,territory,Lightning,10
+65,territory,Rip Current,22
+66,territory,Strong Wind,7
+67,territory,Thunderstorm Wind,64
+68,territory,Tornado,3
+69,territory,Tropical Storm,72
+70,territory,Tsunami,7
+71,territory,Wildfire,26

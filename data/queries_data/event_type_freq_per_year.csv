@@ -1,0 +1,236 @@
+,event_type,year,frequency
+0,Astronomical Low Tide,2010,40
+1,Astronomical Low Tide,2011,28
+2,Astronomical Low Tide,2012,51
+3,Astronomical Low Tide,2013,28
+4,Astronomical Low Tide,2014,62
+5,Avalanche,2010,50
+6,Avalanche,2011,26
+7,Avalanche,2012,31
+8,Avalanche,2013,29
+9,Avalanche,2014,42
+10,Blizzard,2010,953
+11,Blizzard,2011,814
+12,Blizzard,2012,509
+13,Blizzard,2013,691
+14,Blizzard,2014,684
+15,Coastal Flood,2010,102
+16,Coastal Flood,2011,106
+17,Coastal Flood,2012,269
+18,Coastal Flood,2013,104
+19,Coastal Flood,2014,106
+20,Cold/Wind Chill,2010,344
+21,Cold/Wind Chill,2011,195
+22,Cold/Wind Chill,2012,56
+23,Cold/Wind Chill,2013,459
+24,Cold/Wind Chill,2014,1146
+25,Debris Flow,2010,65
+26,Debris Flow,2011,102
+27,Debris Flow,2012,64
+28,Debris Flow,2013,71
+29,Debris Flow,2014,62
+30,Dense Fog,2010,496
+31,Dense Fog,2011,407
+32,Dense Fog,2012,977
+33,Dense Fog,2013,624
+34,Dense Fog,2014,794
+35,Dense Smoke,2010,1
+36,Dense Smoke,2011,1
+37,Dense Smoke,2012,5
+38,Dense Smoke,2013,3
+39,Dense Smoke,2014,1
+40,Drought,2010,1518
+41,Drought,2011,5160
+42,Drought,2012,7903
+43,Drought,2013,5539
+44,Drought,2014,3009
+45,Dust Devil,2010,11
+46,Dust Devil,2011,10
+47,Dust Devil,2012,17
+48,Dust Devil,2013,12
+49,Dust Devil,2014,11
+50,Dust Storm,2010,50
+51,Dust Storm,2011,54
+52,Dust Storm,2012,77
+53,Dust Storm,2013,70
+54,Dust Storm,2014,114
+55,Excessive Heat,2010,1240
+56,Excessive Heat,2011,1698
+57,Excessive Heat,2012,1156
+58,Excessive Heat,2013,208
+59,Excessive Heat,2014,83
+60,Extreme Cold/Wind Chill,2010,257
+61,Extreme Cold/Wind Chill,2011,608
+62,Extreme Cold/Wind Chill,2012,254
+63,Extreme Cold/Wind Chill,2013,625
+64,Extreme Cold/Wind Chill,2014,1821
+65,Flash Flood,2010,4024
+66,Flash Flood,2011,3423
+67,Flash Flood,2012,2304
+68,Flash Flood,2013,4484
+69,Flash Flood,2014,3234
+70,Flood,2010,2640
+71,Flood,2011,3729
+72,Flood,2012,993
+73,Flood,2013,2176
+74,Flood,2014,1904
+75,Freezing Fog,2010,60
+76,Freezing Fog,2011,7
+77,Freezing Fog,2012,16
+78,Freezing Fog,2013,28
+79,Freezing Fog,2014,65
+80,Frost/Freeze,2010,824
+81,Frost/Freeze,2011,482
+82,Frost/Freeze,2012,1027
+83,Frost/Freeze,2013,664
+84,Frost/Freeze,2014,473
+85,Funnel Cloud,2010,524
+86,Funnel Cloud,2011,526
+87,Funnel Cloud,2012,326
+88,Funnel Cloud,2013,312
+89,Funnel Cloud,2014,334
+90,Hail,2010,10918
+91,Hail,2011,17331
+92,Hail,2012,13385
+93,Hail,2013,9625
+94,Hail,2014,9964
+95,Heat,2010,1403
+96,Heat,2011,997
+97,Heat,2012,1633
+98,Heat,2013,478
+99,Heat,2014,181
+100,Heavy Rain,2010,1099
+101,Heavy Rain,2011,1087
+102,Heavy Rain,2012,1043
+103,Heavy Rain,2013,1351
+104,Heavy Rain,2014,1625
+105,Heavy Snow,2010,3531
+106,Heavy Snow,2011,2541
+107,Heavy Snow,2012,1478
+108,Heavy Snow,2013,2225
+109,Heavy Snow,2014,2637
+110,High Surf,2010,436
+111,High Surf,2011,466
+112,High Surf,2012,377
+113,High Surf,2013,377
+114,High Surf,2014,409
+115,High Wind,2010,2753
+116,High Wind,2011,3191
+117,High Wind,2012,3765
+118,High Wind,2013,2307
+119,High Wind,2014,3253
+120,Hurricane (Typhoon),2010,2
+121,Hurricane (Typhoon),2011,16
+122,Hurricane (Typhoon),2012,33
+123,Hurricane (Typhoon),2013,2
+124,Hurricane (Typhoon),2014,6
+125,Ice Storm,2010,276
+126,Ice Storm,2011,420
+127,Ice Storm,2012,30
+128,Ice Storm,2013,452
+129,Ice Storm,2014,282
+130,Lake-Effect Snow,2010,209
+131,Lake-Effect Snow,2011,102
+132,Lake-Effect Snow,2012,114
+133,Lake-Effect Snow,2013,225
+134,Lake-Effect Snow,2014,147
+135,Lakeshore Flood,2010,7
+136,Lakeshore Flood,2011,28
+137,Lakeshore Flood,2014,6
+138,Lightning,2010,864
+139,Lightning,2011,765
+140,Lightning,2012,591
+141,Lightning,2013,471
+142,Lightning,2014,498
+143,Marine Dense Fog,2012,1
+144,Marine Dense Fog,2013,1
+145,Marine Hail,2010,28
+146,Marine Hail,2011,51
+147,Marine Hail,2012,57
+148,Marine Hail,2013,22
+149,Marine Hail,2014,27
+150,Marine High Wind,2010,37
+151,Marine High Wind,2011,73
+152,Marine High Wind,2012,43
+153,Marine High Wind,2013,33
+154,Marine High Wind,2014,11
+155,Marine Hurricane/Typhoon,2012,13
+156,Marine Lightning,2014,1
+157,Marine Strong Wind,2010,17
+158,Marine Strong Wind,2011,13
+159,Marine Strong Wind,2012,24
+160,Marine Strong Wind,2013,7
+161,Marine Strong Wind,2014,6
+162,Marine Thunderstorm Wind,2010,1268
+163,Marine Thunderstorm Wind,2011,1674
+164,Marine Thunderstorm Wind,2012,1733
+165,Marine Thunderstorm Wind,2013,1388
+166,Marine Thunderstorm Wind,2014,1584
+167,Marine Tropical Storm,2012,11
+168,Marine Tropical Storm,2014,5
+169,Rip Current,2010,77
+170,Rip Current,2011,47
+171,Rip Current,2012,70
+172,Rip Current,2013,63
+173,Rip Current,2014,60
+174,Seiche,2010,2
+175,Seiche,2011,6
+176,Seiche,2012,9
+177,Seiche,2014,6
+178,Sleet,2010,15
+179,Sleet,2011,1
+180,Sleet,2012,1
+181,Sleet,2013,18
+182,Sleet,2014,57
+183,Sneakerwave,2012,1
+184,Sneakerwave,2013,2
+185,Sneakerwave,2014,5
+186,Storm Surge/Tide,2010,25
+187,Storm Surge/Tide,2011,82
+188,Storm Surge/Tide,2012,62
+189,Storm Surge/Tide,2013,4
+190,Storm Surge/Tide,2014,2
+191,Strong Wind,2010,983
+192,Strong Wind,2011,1112
+193,Strong Wind,2012,1071
+194,Strong Wind,2013,773
+195,Strong Wind,2014,830
+196,Thunderstorm Wind,2010,15812
+197,Thunderstorm Wind,2011,21282
+198,Thunderstorm Wind,2012,16235
+199,Thunderstorm Wind,2013,14355
+200,Thunderstorm Wind,2014,13831
+201,Tornado,2010,1451
+202,Tornado,2011,2074
+203,Tornado,2012,1059
+204,Tornado,2013,1053
+205,Tornado,2014,1064
+206,Tropical Depression,2012,97
+207,Tropical Storm,2010,41
+208,Tropical Storm,2011,466
+209,Tropical Storm,2012,190
+210,Tropical Storm,2013,96
+211,Tropical Storm,2014,31
+212,Tsunami,2010,8
+213,Tsunami,2011,13
+214,Tsunami,2013,5
+215,Waterspout,2010,148
+216,Waterspout,2011,169
+217,Waterspout,2012,251
+218,Waterspout,2013,201
+219,Waterspout,2014,166
+220,Wildfire,2010,231
+221,Wildfire,2011,856
+222,Wildfire,2012,481
+223,Wildfire,2013,210
+224,Wildfire,2014,269
+225,Winter Storm,2010,3763
+226,Winter Storm,2011,3182
+227,Winter Storm,2012,1809
+228,Winter Storm,2013,3446
+229,Winter Storm,2014,3952
+230,Winter Weather,2010,4206
+231,Winter Weather,2011,3670
+232,Winter Weather,2012,2802
+233,Winter Weather,2013,4669
+234,Winter Weather,2014,4615

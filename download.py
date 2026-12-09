@@ -11,6 +11,9 @@ curr_dir = Path.cwd()
 data_dir = curr_dir / "data"
 data_dir.mkdir(parents=True, exist_ok=True)
 
+raw_data = data_dir / "raw_data"
+raw_data.mkdir(parents=True, exist_ok=True)
+
 def main():
     with urllib.request.urlopen(url, timeout=30) as response:
         html = response.read().decode("utf-8", errors="replace")
@@ -21,13 +24,13 @@ def main():
             pattern = rf"StormEvents_{file}-ftp_v1\.0_d{year}_c\d{{8}}\.csv\.gz"
             matches = re.findall(pattern, html)
             filename = matches[-1]
-            save_path = data_dir / filename
+            save_path = raw_data / filename
 
             file_url = url+filename
             urllib.request.urlretrieve(file_url, save_path)
             downloads.append(filename)
             print(f"downloaded: {filename}")
-            with open("files_downloaded.txt", "a") as f:
+            with open(data_dir / "files_downloaded.txt", "a") as f:
                 f.write(f"{filename}\n")
 
 if __name__ == "__main__":

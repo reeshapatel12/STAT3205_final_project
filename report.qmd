@@ -24,7 +24,7 @@ I declare that no generative AI tools were used in any part of this project, inc
 The main research questions focus on heat-related events, specifically for heat, excessive heat, drought, and wildfire records:
 
 1. How do heat-related event records change across the period 2010 to 2014, and how does each event type vary with seasonal changes or U.S. location types?
-2. How does the duration and extent of each type of heat-related event influence the scale of damages and the type of damages?
+2. How does the type of heat-related event influence the scale of damages and the type of damages?
 3. How do the distributions of fatality counts and locations vary based on each type of heat-related event?
 
 ## Data
@@ -51,6 +51,8 @@ The main research questions focus on heat-related events, specifically for heat,
 - restate research questions
 - tables and plots
 - analysis of the results/figures
+
+- talk about how heat and excessive heat are defined differently in this source, so they are treated separately https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf
 
 ## Conclusions
 - 5. conclusions/results

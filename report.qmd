@@ -18,6 +18,14 @@ I declare that no generative AI tools were used in any part of this project, inc
 # Report
 ## Introduction
 - discussion background, motivation, and guiding research questions
+- goal - investigating how different heat-related events vary in frequency, locations, damages, fatalities
+- reason: retrospective analysis of changing climates as it relates to the rising global temperature and climate change
+
+The main research questions focus on heat-related events, specifically for heat, excessive heat, drought, and wildfire records:
+
+1. How do heat-related event records change across the period 2010 to 2014, and how does each event type vary with seasonal changes or U.S. location types?
+2. How does the duration and extent of each type of heat-related event influence the scale of damages and the type of damages?
+3. How do the distributions of fatality counts and locations vary based on each type of heat-related event?
 
 ## Data
 ### Description

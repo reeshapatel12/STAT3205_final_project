@@ -25,7 +25,7 @@ FROM events e JOIN event_types t ON e.type_id = t.type_id WHERE t.event_type = "
 GROUP BY t.event_type, e.tor_f_scale ORDER BY e.tor_f_scale;
 
 -- 4. What is the impact of event types on the type of damages?
-SELECT t.event_type, SUM(COALESCE(damage_property, 0)) AS total_damage_property, SUM(COALESCE(damage_crops, 0)) AS total_damage_crops
+SELECT t.event_type, SUM(COALESCE(damage_property, 0)) AS total_damage_property, SUM(COALESCE(damage_crops, 0)) AS total_damage_crops, AVG(damage_property) AS avg_damage_property_per_event, AVG(damage_crops) AS avg_damage_crops_per_event
 FROM events e JOIN event_types t ON e.type_id = t.type_id
 GROUP BY t.event_type ORDER BY t.event_type;
 

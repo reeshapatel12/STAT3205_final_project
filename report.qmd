@@ -1,15 +1,12 @@
 ---
-title: "STAT 3205 Final Project Report"
-author: "Reesha Patel"
-format:
-    pdf:
+title: Analysis of Heat-Related Events Using NOAA Storm Events Data
+author: Reesha Patel
+jupyter: python3
+format: 
+    pdf: 
         fontsize: 11pt
-        geometry: margin=1in
-        sansfont: "Latin Modern Sans"
-        mainfont: "Latin Modern Sans"
 ---
 # Executive Summary
-## Analysis of Heat-Related Events Using NOAA Storm Events Data
 ### AI Declaration
 I declare that no generative AI tools were used in any part of this project, including the code, the analysis, and the report. **- Reesha Patel**
 
@@ -67,3 +64,5 @@ The main research questions focus on heat-related events, specifically for heat,
 
 # Appendix
 - if needed for space put figures or tables here (also supplementary tables)
+
+

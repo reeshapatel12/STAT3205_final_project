@@ -1,7 +1,9 @@
 # NOAA Storm Events Data and Analysis of Heat-Related Events
 
 ## Project Description
-This project fksjf and sldkfj storm events data collected and reported by the National Oceanic and Atmospheric Administration (NOAA) to
+This project processes storm events data from 2010 to 2014 collected and reported by the National Oceanic and Atmospheric Administration (NOAA) and performs a retrospective analysis on the frequencies, seasonal patterns, and impacts of heat-related events. The project specifically focuses on the event types where heat is a main factor, including Drought, Excessive Heat, Heat, and Wildfire, and examines them as they relate to the overall concern of rising global temperatures and climate change. The goal is to better understand how these events varied across the chosen five-year period and their economic and societal impacts, in terms of property and crop damage, and fatalities, under the central idea of the consequences of extreme heat and high temperatures.
+
+The technical components of this project were performed using Python and SQLite. First, the NOAA storm events data for the chosen period was downloaded from the database, and then examined and processed using various Python packages. This produced clean and standardized datasets with event, fatality, and location information for each year. These processed datasets were filtered and organized to load into related tables of a SQLite database. Then, SQL queries were executed to extract relevant information from the database and the results were analyzed and used to build tables and visualizations based on the project's guiding research questions.
 
 ## Steps to Reproduce the Project
 **1. Clone the Repository**  

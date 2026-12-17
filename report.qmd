@@ -53,6 +53,8 @@ The main research questions focus on heat-related events, specifically for heat,
 - analysis of the results/figures
 
 - talk about how heat and excessive heat are defined differently in this source, so they are treated separately https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf
+- note that the averages for damages are calculated without including null values, while the totals include all events
+- also, the averages for damages and fatalities are calculated per event
 
 ## Conclusions
 - 5. conclusions/results

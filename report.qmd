@@ -16,9 +16,7 @@ I declare that no generative AI tools were used in any part of this project, inc
 
 # Report
 ## Introduction
-The effects and consequences of heat-related events are becoming an increasingly significant issue due to the rising global temperatures and the impacts of climate change. As average temperatures rise, the risk of extreme heat or heat-related events also increases, which has negative effects on the environment, society, and the economy. According to the Environmental Protection Agency (EPA), average temperatures in the United States have increased by about 60% more than the 1970 average (CITATION). Extreme heat not only affects human health and safety, but can also contribute to other environmental conditions, including droughts and wildfires, which cause damage to infrastructure, property, agriculture. As a result, it is important to understand the frequency and associated impacts of heat-related events to identify their risks and better prepare for future extreme events. 
-
-This project conducts a retrospective analysis of NOAA Storm Events records from 2010 through 2014, with a focus on four heat-related event types, including Heat, Excessive Heat, Drought, and Wildfire. The goal is to examine the frequency and seasonality of heat-related events over this five-year period, and compare their economic and societal impacts, specifically as it relates to reported fatalities and property and crop damage. Although this period alone cannot establish any long-term trends or direct effects of climate change, it was chosen to provide a glimpse of the patterns and outcomes of heat-related events through the overall lens of rising global temperatures. The main research questions guiding the analysis are:
+The effects and consequences of heat-related events are becoming an increasingly significant issue due to the rising global temperatures and the impacts of climate change. As average temperatures rise, the risk of extreme heat or heat-related events also increases, which has negative effects on the environment, society, and the economy. According to the Environmental Protection Agency (EPA), average temperatures in the United States have increased by about 60% more than the 1970 average (CITATION). Extreme heat not only affects human health and safety, but can also contribute to other environmental conditions, including droughts and wildfires, which cause damage to infrastructure, property, agriculture. As a result, it is important to understand the frequency and associated impacts of heat-related events to identify their risks and better prepare for future extreme events. This project conducts a retrospective analysis of NOAA Storm Events records from 2010 through 2014, with a focus on four heat-related event types, including Heat, Excessive Heat, Drought, and Wildfire. The goal is to examine the frequency and seasonality of heat-related events over this five-year period, and compare their economic and societal impacts, specifically as it relates to reported fatalities and property and crop damage. Although this period alone cannot establish any long-term trends or direct effects of climate change, it was chosen to provide a glimpse of the patterns and outcomes of heat-related events through the overall lens of rising global temperatures. The main research questions guiding the analysis are:
 
 1. How do heat-related event records (Heat, Excessive Heat, Drought, and Wildfire) change across the period 2010 to 2014, and how does each event type vary with seasonal changes or U.S. location types?
 2. How does the type of heat-related event influence the scale of damages and the kind of damages?
@@ -27,19 +25,26 @@ This project conducts a retrospective analysis of NOAA Storm Events records from
 ## Data
 ### Description
 
+
 ### Database Design
-1. explain database design
+
+
+
+![Entity-Relationship Diagram of the Storm Events Database Design In Crow's Foot Notation](final_project_ERD.png){#fig-ERD}
+
 
 ### Data Cleaning and Preprocessing
 2. documentation of each cleaning choice
 - Decide, and explain, what a missing value should mean for damage
 - Decide how to treat states that are not states 
     - added location type (state, territory, body of water), DC was included as a state
-- the details file has missing values for a lot of the weather specific columns (like magnitude, category, tornado related, etc.) and coordinate specific columns (like lat/lon, azimuth, etc.) but we have the location data that can be connected by event id and we know the type of the event so can still use the data for analysis
+- the details file has missing values for a lot of the weather specific columns and coordinate specific columns (like lat/lon, azimuth, etc.) but we have the location data that can be connected by event id and we know the type of the event so can still use the data for analysis
 - location dfs have no missing values so all good
 - fatalities have missing values for age and gender (fine because the record of fatality is valid and is what matters; date is also missing but can be ingnored since we have yearmonth and day)
 - there are no duplicate records in any of the dataframes
 - talk about using dtypes to match the data to the schema, and updating either or depending on which dtype was used and made sense
+
+### Data Validation
 
 ## Data Querying
 - talk about parameterized query and indexing results

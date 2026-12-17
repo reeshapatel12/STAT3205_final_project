@@ -33,7 +33,6 @@ CREATE TABLE IF NOT EXISTS events (
     deaths_indirect INTEGER NOT NULL,
     injuries_direct INTEGER NOT NULL,
     injuries_indirect INTEGER NOT NULL,
-    tor_f_scale TEXT,
     event_narrative TEXT,
     FOREIGN KEY (episode_id) REFERENCES episodes (episode_id),
     FOREIGN KEY (type_id) REFERENCES event_types (type_id),

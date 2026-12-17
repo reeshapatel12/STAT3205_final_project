@@ -19,22 +19,17 @@ GROUP BY t.event_type, season ORDER BY t.event_type, season;
 
 -- Damage- and fatality-related queries
 
--- 3. For tornados, what are the damages for different levels of intensity as measured by the Fujita scale?
-SELECT t.event_type, e.tor_f_scale, SUM(COALESCE(damage_property, 0) + COALESCE(damage_crops, 0)) AS total_damage
-FROM events e JOIN event_types t ON e.type_id = t.type_id WHERE t.event_type = "Tornado" 
-GROUP BY t.event_type, e.tor_f_scale ORDER BY e.tor_f_scale;
-
--- 4. What is the impact of event types on the type of damages?
+-- 3. What is the impact of event types on the type of damages?
 SELECT t.event_type, SUM(COALESCE(damage_property, 0)) AS total_damage_property, SUM(COALESCE(damage_crops, 0)) AS total_damage_crops, AVG(damage_property) AS avg_damage_property_per_event, AVG(damage_crops) AS avg_damage_crops_per_event
 FROM events e JOIN event_types t ON e.type_id = t.type_id
 GROUP BY t.event_type ORDER BY t.event_type;
 
--- 5. What is the amount of fatalities by each event type (using scan and index)?
+-- 4. What is the amount of fatalities by each event type (using scan and index)?
 SELECT t.event_type, COUNT(*) AS fatalities FROM fatalities f
 JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
 GROUP BY t.event_type ORDER BY fatalities DESC;
 
--- 6. What is the average number of fatalities per storm per event type (for storms with fatalities)?
+-- 5. What is the average number of fatalities per storm per event type (for storms with fatalities)?
 SELECT t.event_type, AVG(storm_fatality_counts.fatal_count) AS avg_fatal 
 FROM (
     SELECT e.event_id, e.type_id, COUNT(f.fatality_id) AS fatal_count 
@@ -48,12 +43,12 @@ GROUP BY t.event_type ORDER BY avg_fatal DESC;
 
 -- Location-related queries
 
--- 7. What is the frequency of each event type in US states, territories, and in bodies of water?
+-- 6. What is the frequency of each event type in US states, territories, and in bodies of water?
 SELECT s.location_type, t.event_type, COUNT(*) AS event_frequency FROM events e 
 JOIN event_types t ON e.type_id = t.type_id JOIN states s ON e.state_id = s.state_id
 GROUP BY s.location_type, t.event_type;
 
--- 8. Where were people when they died and does it depend on the event type?
+-- 7. Where were people when they died and does it depend on the event type?
 SELECT t.event_type, f.fatality_location, COUNT(*) AS fatality_count FROM fatalities f 
 JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.type_id
 GROUP BY t.event_type, f.fatality_location ORDER BY fatality_count DESC;

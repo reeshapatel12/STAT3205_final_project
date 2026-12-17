@@ -33,7 +33,7 @@ The information related to fatalities and specific locations was already provide
 
 The final tables defined in the database schema include `events`, `episodes`, `event_types`, `states`, `fatalities`, and `locations`. @fig-ERD visualizes the relationships between the tables and how they are connected through primary and foreign keys. This design was used to define the schema for the SQL database. For each table, the schema sets primary keys as the unique ID used to identify records in the table and foreign keys as another table's primary key to established a connection. Also, the data types for each variable were chosen based on the information they hold and the format the original data files stored the values in. `NOT NULL` conditions were set for columns depending on whether those variables were required to have a value, like for event type names, event start and end dates/times, and any reference keys. This kept the database consistent for the analysis and allowed for queries to return reliable results.
 
-![Entity-Relationship Diagram of the Storm Events Database Design In Crow's Foot Notation](final_project_ERD.png){#fig-ERD}
+![Entity-Relationship Diagram of the Storm Events Database Design In Crow's Foot Notation](final_project_ERD.png){#fig-ERD width="80%" fig-align="center"}
 
 
 ### Data Cleaning and Preprocessing
@@ -62,13 +62,37 @@ Once the database was loaded, a few validation checks were performed using Pytho
 To get structured data and outputs from the SQL database, queries were defined to obtain relevant information for the project's research questions. The queries used some summary functions like `COUNT()`, `SUM()`, and `AVG()` along with `GROUP BY` and `JOIN` operations to summarize the information from the tables. Each query returned data that corresponded to a specific research focus, including information related to yearly and seasonal event frequencies, property and crop damages for different event types, and fatalities and fatality locations for different event types. The queries defined in the `queries.sql` file were executed in the `query_results.ipynb` notebook to save each result to its own data frame and separate CSV file. As a result, the queries obtained the main data from the SQL database so that it could be analyzed further during the analysis. An important part of this step was making sure the queries were efficient in obtaining the data. As a result, indexing was implemented to show how the way a query found information could differ. For example, when counting fatalities by each event type, the query was first performed without any indexes, and the `EXPLAIN QUERY PLAN` command showed that the execution used a full table scan to search the fatalities table for the data (`SCAN f`). However, when indexes were created on the `events.type_id` column and the `fatalities.event_id` column, the query plan showed that the query searched using indexes instead (`SCAN f USING COVERING INDEX idx_fatalities_event_id`). Similar results occurred when finding the locations of fatalities for each event type. The initial plan showed a full table scan of the fatalities table (`SCAN f`), but after creating a joint index on `fatalities(event_id, fatality_location)`, the query plan showed the index was used to find the matching records (`SCAN f USING COVERING INDEX idx_fatalities_event_loc`). Lastly, another way to efficiently find information from a database is through a parameterized query, where a placeholder indicates fields for a user to define exactly what information they need. A parameterized query was implemented here to allow a limited number of events to be found based on a user-specified event type, state name, and limit. For example, it can find up to ten Flood events in New Jersey, and output each event's ID, beginning datetime, and narrative description. Though, the event narrative column in the original datasets had some missing values which were kept as null values, so the query results may also report null narratives.
 
 ## Research Questions and Analysis
-- restate research questions
-- tables and plots
-- analysis of the results/figures
+The data obtained from the queries was used to analyze the patterns and impacts of heat-related events (Heat, Excessive Heat, Drought, and Wildfire) in the United States from 2010 to 2014. An important clarification here is that "Heat" and "Excessive Heat" are defined differently according to the NOAA based on the severity of the conditions and the local/advisory thresholds. Both events involve above-normal temperatures and humidity levels, but "Excessive Heat" refers to conditions that are more severe and meet or exceed locally established excessive heat warning thresholds while "Heat" refers to conditions that meet or exceed heat advisory thresholds (CITATION). These thresholds also differ by location and region rather than following a standard nationwide threshold. As a result, "Heat" and "Excessive Heat" are treated as separate event types and analyzed independently in the project.
 
-- talk about how heat and excessive heat are defined differently in this source, so they are treated separately https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf
+### Question 1: How do heat-related event records (Heat, Excessive Heat, Drought, and Wildfire) change across the period 2010 to 2014, and how does each event type vary with seasonal changes or U.S. location types?
+
+- two tables
+- one figure
+
+{{< include data/tables/heat_events_freq_table.md >}}
+
+
+{{< include data/tables/heat_events_by_location.md >}}
+
+
+![Counts of each heat-related event type based on the season.](data/figures/heat_events_by_season.png){#fig-events_by_season}
+
+### Question 2: How does the type of heat-related event influence the scale of damages and the kind of damages?
 - note that the averages for damages are calculated without including null values, while the totals include all events
+- tables motivated use of log scale - table is shown in appendix
+
+![Crop and property damages caused by each heat-related event type.](data/figures/heat_events_damages.png){#fig-events_damages}
+
+### Question 3: How do the distributions of fatality counts and locations vary based on each type of heat-related event?
+- table shows all counts by type in the appendix - only top 5 locations for each were visualized
+
+![Distributions of fatality counts based on each heat-related event type.](data/figures/heat_events_fatalities.png){#fig-events_fatalities}
+
+![Top 5 locations of fatalities for each heat-related event type.](data/figures/heat_events_fatality_locations.png){#fig-event_fatal_loc}
+
+
 - also, the averages for damages and fatalities are calculated per event
+
 
 ## Conclusions
 - 5. conclusions/results
@@ -80,8 +104,11 @@ To get structured data and outputs from the SQL database, queries were defined t
 - storm events database: https://www.ncei.noaa.gov/access/storm-events-database/
 - data files: https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/
 - data descriptions: https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf
-- https://www.epa.gov/climatechange-science/extreme-heat
-- https://wmo.int/resources/publication-series/state-of-global-climate-decadal-reports/global-climate-2011-2020-decade-of-acceleration
+- extreme heat: https://www.epa.gov/climatechange-science/extreme-heat
+- chosen years: https://wmo.int/resources/publication-series/state-of-global-climate-decadal-reports/global-climate-2011-2020-decade-of-acceleration
+- NOAA heat definitions: https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf
+    - excessive heat - appendix A13
+    - heat - appendix A29
 
 # Appendix
 ## A: SQL Database Schema
@@ -150,6 +177,7 @@ CREATE TABLE IF NOT EXISTS locations (
     FOREIGN KEY (event_id) REFERENCES events (event_id)
 );
 ```
+
 ## B: SQL Queries
 ```sql
 -- Event-related queries
@@ -168,7 +196,6 @@ CASE WHEN strftime("%m", e.begin_date_time) IN ("12", "01", "02") THEN "winter"
      END AS season, COUNT(*) AS event_frequency
 FROM events e JOIN event_types t ON e.type_id = t.type_id
 GROUP BY t.event_type, season ORDER BY t.event_type, season;
-
 
 
 -- Damage- and fatality-related queries
@@ -194,7 +221,6 @@ JOIN event_types t on storm_fatality_counts.type_id = t.type_id
 GROUP BY t.event_type ORDER BY avg_fatal DESC;
 
 
-
 -- Location-related queries
 
 -- 6. What is the frequency of each event type in US states, territories, and in bodies of water?
@@ -208,6 +234,12 @@ JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.typ
 GROUP BY t.event_type, f.fatality_location ORDER BY fatality_count DESC;
 ```
 
-- if needed for space put figures or tables here (also supplementary tables)
+## C: Supplementary Tables
+question 2 table: 
+    
+{{< include data/tables/heat_events_damage.md >}}
 
 
+question 3 table: 
+    
+{{< include data/tables/heat_fatal_loc.md >}}

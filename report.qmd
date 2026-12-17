@@ -24,7 +24,7 @@ The effects and consequences of heat-related events are becoming an increasingly
 
 ## Data
 ### Description
-
+The storm events data used in this analysis is publicly available on the [NOAA Storm Events Database](https://www.ncei.noaa.gov/access/storm-events-database/). The database contains detailed records of different weather-related events in the United States and provides information related to the storm event (like dates, times, or descriptions) and its locations, damages, and fatalities. This analysis focuses on event, location, and fatality data from 2010 to 2014, which were extracted from their provided [CSV files](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/) and examined and processed according to their [descriptions and documentation](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf). The period 2010-2014 was chosen since it was the start of the warmest decade in recorded history, and provides a basis for investigating heat-related events during record-breaking warm years (CITATION). Each year has three separate CSV data files, one for events, one for locations, and one for fatalities. Specific variables were kept or removed based on their relevance to the data processing and analysis.
 
 ### Database Design
 
@@ -65,10 +65,14 @@ The effects and consequences of heat-related events are becoming an increasingly
 ## Limitations and Ethics
 6. limits of data and of conclusions, and ethics
 
-# Appendix
 ## References
-- storm events database:
+- storm events database: https://www.ncei.noaa.gov/access/storm-events-database/
+- data files: https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/
+- data descriptions: https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf
 - https://www.epa.gov/climatechange-science/extreme-heat
+- https://wmo.int/resources/publication-series/state-of-global-climate-decadal-reports/global-climate-2011-2020-decade-of-acceleration
+
+# Appendix
 - if needed for space put figures or tables here (also supplementary tables)
 
 

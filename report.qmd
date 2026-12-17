@@ -5,8 +5,8 @@ format:
     pdf:
         fontsize: 11pt
         geometry: margin=1in
-        sansfont: "Arial"
-        mainfont: "Arial"
+        sansfont: "Latin Modern Sans"
+        mainfont: "Latin Modern Sans"
 ---
 # Executive Summary
 ## Analysis of Heat-Related Events Using NOAA Storm Events Data

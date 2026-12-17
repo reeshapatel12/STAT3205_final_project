@@ -32,6 +32,7 @@ pyparsing==3.3.4
 python-dateutil==4.0.0
 pyzmq==27.3.0
 stack-data==0.6.3
+tabulate==0.10.0
 tornado==6.6.1
 traitlets==5.16.1
 typing_extensions==4.16.0

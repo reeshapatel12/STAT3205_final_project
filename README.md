@@ -4,7 +4,7 @@
 This project fksjf and sldkfj storm events data collected and reported by the National Oceanic and Atmospheric Administration (NOAA) to
 
 ## Steps to Reproduce the Project
-**1. Clone the Repository**
+**1. Clone the Repository**  
 Navigate to the directory where you want to store the project, and clone the repository using `git clone https://github.com/reeshapatel12/STAT3205_final_project.git` in your terminal. Then, navigate into the cloned repository with `cd STAT3205_final_project`.
 
 **2. Create a Virtual Environment**  

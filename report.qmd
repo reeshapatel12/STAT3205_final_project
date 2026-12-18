@@ -6,7 +6,7 @@ format:
     pdf: 
         fontsize: 10pt
         fig-pos: H
-        margin-top: 0.8in
+        margin-top: 0.9in
         margin-bottom: 0.8in
 header-includes:
 - \usepackage{etoolbox}

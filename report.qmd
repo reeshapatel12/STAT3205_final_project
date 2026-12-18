@@ -67,10 +67,11 @@ Lastly, Table 2 shows how the frequency of heat-related event records vary based
 Overall, it appears that frequencies of the four heat-related event types varied interestingly across the 2010–2014 period, with no consistent increasing or decreasing patterns for any of the event types. The seasonal results also showed that summer had the highest frequency of recorded events, especially for Heat, Excessive Heat, and Wildfire events, which shows the importance of seasonal temperatures and environmental conditions in analyzing these events. This, along with the large number of Drought records, further motivates the importance of understanding the potential impacts of these event types as it relates to rising climate change concerns. However, using this five-year period alone is not enough to establish any trends related to long-term changes in climate. Though, these results show some historical patterns and provide a basis for looking into the economic and societal consequences of the events.
 
 ### Question 2: How does the type of heat-related event influence the scale of damages and the kind of damages?
-- note that the averages for damages are calculated without including null values, while the totals include all events
-- tables motivated use of log scale - table is shown in appendix
+To investigate the economic impacts of the heat-related events in the five-year period from 2010 to 2014, total and average values for property and crop damages were calculated. Total damage amounts were computed to understand how each event type affected the overall economic loss while per-event average damage amounts were calculated to understand the standard amount of damage associated with each event type. Average damage amounts were calculated excluding records with missing/NULL damage values, since these values represent unreported damage instead of confirmed no damage, while the total damage calculations included all events, with missing damage values treated as zeroes. As a result, the average damage values should not be interpreted as a full representation for each event type, and should be interpreted with the condition they do not represent all recorded events, just those with a reported damage value. These results are reported in the Appendix as Table 3. From this table, the values for both total damages and per-event average damages vary extremely in their scale for the event types, which motivated the use of a logarithmic scale to appropriately visualize and compare the damages in @fig-events_damages. 
 
 ![Crop and property damages caused by each heat-related event type.](data/figures/heat_events_damages.png){#fig-events_damages}
+
+Based on @fig-events_damages, it appears that Drought and Wilfire events led to the highest total property damage values, with total property damages that were about 100 times more than those of Heat and Excessive Heat events. Drought events had the highest total crop damage values while Excessive Heat had the lowest total crop damage values, being about 100,000 times lower. Wildfire events accounted for the most total property damage of about $3 billion, while Drought events accounted for the most total crop damage of over $12 billion. Excessive Heat events had about $10 million in total property damage, but relatively low crop damage values, whereas Heat events had relatively low total damages in both categories. Looking at the average reported damage values per event, there appears to be relatively similar patterns. Wildfire events had the highest average property damage of about $1.8 million per event and Drought events had the highest average crop damage of about $900,000 per event. In comparison, Heat and Excessive Heat events had generally lower average reported damage values, where the lowest amount of average property damage was associated with Heat events and the lowest amount of average crop damage was associated with Excessive Heats. It is also interesting that Excessive Heat is associated with higher property damages than with higher crop damages, since one would expect that high temperatures would lead to a lot of agricultural damage and negatively affect the production and growth of crops. However, these results may be a reflection of the information recorded/available in the dataset rather than absolutely confirming that excessive heat impacts property damage more than crops. Overall, this comparison shows that the economic impacts of the heat-related events differ depending on the specific event type and whether the type of damage was related to properties or crops. This also points to the idea that examining both damage categories separately can show more interesting patterns than if they were investigated jointly, and that there are huge economic impacts and losses associated with heat-related events which should be considered for future preparation.
 
 ### Question 3: How do the distributions of fatality counts and locations vary based on each type of heat-related event?
 - table shows all counts by type in the appendix - only top 5 locations for each were visualized
@@ -80,7 +81,7 @@ Overall, it appears that frequencies of the four heat-related event types varied
 ![Top 5 locations of fatalities for each heat-related event type.](data/figures/heat_events_fatality_locations.png){#fig-event_fatal_loc}
 
 
-- also, the averages for damages and fatalities are calculated per event
+- also, the averages for fatalities are calculated per event
 
 ## Limitations and Ethics
 6. limits of data and of conclusions, and ethics
@@ -290,11 +291,11 @@ GROUP BY t.event_type, f.fatality_location ORDER BY fatality_count DESC;
 
 
 ## D: Supplementary Tables
-question 2 table: 
+Table 3: 
     
 {{< include data/tables/heat_events_damage.md >}}
 
 
-question 3 table: 
+Table 4: 
     
 {{< include data/tables/heat_fatal_loc.md >}}

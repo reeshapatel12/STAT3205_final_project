@@ -12,8 +12,12 @@ format:
 I declare that no generative AI tools were used in any part of this project, including the code, the analysis, and the report. **- Reesha Patel**
 
 ### Abstract
+This project downloads, processes, and analyzes NOAA storm events data from 2010 to 2014, focusing on heat-related events, including Drought, Excessive Heat, Heat, and Wildfire. The frequencies, seasonal patterns, and impacts of heat-related events were investigated under the central idea of understanding the consequences of extreme heat and high temperatures, especially as it relates to rising global temperatures and climate change. The data was retrieved and standardized using Python, and then loaded into a SQLite database where relevant data and summaries were extracted using SQL queries and saved for analysis. Based on guiding research questions, various tables and figures were used to report and visualize relationships between heat-related events and their associated frequencies, locations, damages, and fatalities.
 
 ### Main Results
+- Drought events had the highest frequency of records over the five-year period, though all event-types had their peak frequencies in 2011-2012. Broken down by season, summer and fall had the highest overall event frequencies while winter and spring had the lowest.
+- Drought events were associated with the highest amount of total and per-event average crop damage, while Wildfire events had the highest total and per-event average property damage across the full five-year period.
+- Excessive Heat events reported the highest total number of recorded fatalities and the highest per-event average fatalities, while Drought events reported no fatalities.
 
 # Report
 ## Introduction

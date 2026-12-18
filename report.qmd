@@ -5,6 +5,7 @@ jupyter: python3
 format: 
     pdf: 
         fontsize: 10pt
+        fig-pos: H
 ---
 # Executive Summary
 ### AI Declaration
@@ -33,7 +34,7 @@ The information related to fatalities and specific locations was already provide
 
 The final tables defined in the database schema include `events`, `episodes`, `event_types`, `states`, `fatalities`, and `locations`. @fig-ERD visualizes the relationships between the tables and how they are connected through primary and foreign keys. This design was used to define the schema for the SQL database. For each table, the schema sets primary keys as the unique ID used to identify records in the table and foreign keys as another table's primary key to established a connection. Also, the data types for each variable were chosen based on the information they hold and the format the original data files stored the values in. `NOT NULL` conditions were set for columns depending on whether those variables were required to have a value, like for event type names, event start and end dates/times, and any reference keys. This kept the database consistent for the analysis and allowed for queries to return reliable results.
 
-![Entity-Relationship Diagram of the Storm Events Database Design In Crow's Foot Notation](final_project_ERD.png){#fig-ERD width="80%" fig-align="center"}
+![Entity-Relationship Diagram of the Storm Events Database Design In Crow's Foot Notation](final_project_ERD.png){#fig-ERD width="75%" fig-align="center" fig-pos="H"}
 
 
 ### Data Cleaning and Preprocessing
@@ -65,17 +66,19 @@ To get structured data and outputs from the SQL database, queries were defined t
 The data obtained from the queries was used to analyze the patterns and impacts of heat-related events (Heat, Excessive Heat, Drought, and Wildfire) in the United States from 2010 to 2014. An important clarification here is that "Heat" and "Excessive Heat" are defined differently according to the NOAA based on the severity of the conditions and the local/advisory thresholds. Both events involve above-normal temperatures and humidity levels, but "Excessive Heat" refers to conditions that are more severe and meet or exceed locally established excessive heat warning thresholds while "Heat" refers to conditions that meet or exceed heat advisory thresholds (CITATION). These thresholds also differ by location and region rather than following a standard nationwide threshold. As a result, "Heat" and "Excessive Heat" are treated as separate event types and analyzed independently in the project.
 
 ### Question 1: How do heat-related event records (Heat, Excessive Heat, Drought, and Wildfire) change across the period 2010 to 2014, and how does each event type vary with seasonal changes or U.S. location types?
-
-- two tables
-- one figure
+To understand the pattern of these four head-related events over the five-year period, and see how they varied seasonally and based on locations, a few summary tables and figures were created. Table 1 shows how the frequency of each heat-related event type changes over the years from 2010 to 2014. Based on this output, it appears Drought events were occurred most often with 23,129 total records, with peak records in 2012. The frequency of drought events increased significantly from 2010 to 2012 from only 1,518 records to 7,903 records, but then declined in 2013 and 2014. Excessive Heat and Heat events had somewhat similar patterns with peaks recorded in 2011 and 2012, respectively. Interestingly, Excessive Heat hit a peak of 1,698 records in 2011, but then declined significantly in the following years to 83 records in 2014. This was also seen in Heat events, which peaked at 1,633 records in 2012 but then declined to 181 records in 2014. Wildfire records seemed to fluctuate over the five-year period with a peak frequency of 856 records in 2011. These results show that the frequency of the heat-related event types varied from year to year rather than showing a strict increase in occurrance. It is also worth noting that Drought events have significantly more records than the other three types in this five-year period, so comparing the impacts of each event type may be difficult.
 
 {{< include data/tables/heat_events_freq_table.md >}}
 
+@fig-events_by_season breaks these patterns down further based on the season they occurred in. The seasons were defined in the SQL queries based on the month of the event's start date with winter as December-February, spring as March-May, summer as June-August, and fall as September-November. As seen in the figure, summer had the highest overall frequency of over 16,000 events, with fall following it (mostly due to Drought records). All of the event-types except for Drought also had most of their records occur in the summer, while Drought had most of its records in the fall. Spring and winter appear to have the lowest number of recorded events with a combined total of less than about 12,000 events. This makes sense because summer and fall months often have much warmer temperatures in the United States than winter and spring months do. The results also indicate that the distribution of events by season varied by event type, with Heat and Excessive Heat occurring mostly during the summer, while Drought and Wildfire were somewhat even throughout.
+
+![Counts of each heat-related event type based on the season.](data/figures/heat_events_by_season.png){#fig-events_by_season fig-pos="H"}
+
+Lastly, Table 2 shows how the frequency of heat-related event records vary based on the type of location they occurred in. From the table, none of the recorded events occurred in/near a body of water, while only 1 Drought event and 26 Wildfire events were recorded as happening in a U.S. territory. Every single Excessive Heat event and Heat event recorded occurred in a U.S. state, while almost all Drought and Wildfire events occurred in a U.S. state. THis shows that the location of heat-related events do not really vary by location type and are pretty consistent across event types. As a result, analyzing heat-related events based on whether they occurred in states, territories, or bodies of water does not provide any useful or additional information into the patterns of these events.
 
 {{< include data/tables/heat_events_by_location.md >}}
 
-
-![Counts of each heat-related event type based on the season.](data/figures/heat_events_by_season.png){#fig-events_by_season}
+Overall, it appears that frequencies of the four heat-related event types varied interestingly across the 2010–2014 period, with no consistent increasing or decreasing patterns for any of the event types. The seasonal results also showed that summer had the highest frequency of recorded events, especially for Heat, Excessive Heat, and Wildfire events, which shows the importance of seasonal temperatures and environmental conditions in analyzing these events. This, along with the large number of Drought records, further motivates the importance of understanding the potential impacts of these event types as it relates to rising climate change concerns. However, using this five-year period alone is not enough to establish any trends related to long-term changes in climate. Though, these results show some historical patterns and provide a basis for looking into the economic and societal consequences of the events.
 
 ### Question 2: How does the type of heat-related event influence the scale of damages and the kind of damages?
 - note that the averages for damages are calculated without including null values, while the totals include all events
@@ -93,12 +96,12 @@ The data obtained from the queries was used to analyze the patterns and impacts 
 
 - also, the averages for damages and fatalities are calculated per event
 
-
-## Conclusions
-- 5. conclusions/results
-
 ## Limitations and Ethics
 6. limits of data and of conclusions, and ethics
+- for the data, specific information of fatalities are recorded so people can be identified which can be unethical
+- event type locations were mostly states - further analysis should look into where in the U.S. states they occurred which could give insight into regional or city-level differences.
+- damages having missing data and are estimated so it doesn't fully repreesent the effects of the events
+- the conclusions and analysis are based on the chosen heat-related events and the idea that heat and excessive heat are defined differently - if this were to be applied to other definitions or other event types - the conclusion may not hold or not be fully representative of heat-related events and the conclusions drawn from it
 
 ## References
 - storm events database: https://www.ncei.noaa.gov/access/storm-events-database/

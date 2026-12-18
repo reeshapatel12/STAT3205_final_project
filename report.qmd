@@ -46,24 +46,10 @@ Many columns in the events details datasets contained missing observations, espe
 The fatalities datasets for all five years contained missing `fatality_age` and `fatality_sex` values, and the dataset for 2012 also contained some missing `fatality_date` information. These observations were kept as missing in the datasets since the analysis focused mainly on the reported fatality record itself rather than its demographic or date information. A fatality record with missing age, sex, or date information does not diminish the fact that a fatality occurred and was reported. Also, since none of the records had missing `event_id` information, they could all be connected to their associated events which have date and time information (though this may not be a fully accurate point of reference since fatalities can and often do occur after an event is already over). The database schema notes this by allowing for null date, age, and sex values while still preserving the record itself.
 
 #### Preprocessing and Cleaning Decisions
-Before loading the data into the database, some cleaning steps were performed to standardize the data and make it consistent with the defined schema. First, damage values were reported as strings and many values had units to indicate their amounts, like "K" for thousands, "M" for millions, and "B" for billions. To standardize this into numeric amounts, each reported value was separated into its numeric componenet and unit component (if it had one). The units were then mapped to their multipliers (ex. K to 1000), and the numeric components were multiplied by these values and cast as floating-point numbers so they could be compared. Then, the date and time information stored in `begin_date_time` and `end_date_time` was converted to a datetime object in the form `YYYY-MM-DD HH:MM:SS` so that all dates and times were standardized and sortable, which is important for comparing when events occurred. Also, the datetime for each event was reported with the time zone for where the event occurred. These time zones were noted in the `cz_timezone` column, but as a string of the timezone and its numeric offset from UTC. As a result, `cz_timezone` was converted to an integer representing the UTC offeset by extracting the number from the timezone string (ex. -6 from "CST-6"). Lastly, the `state` variable contains the general region where an event occurred, and includes U.S. territories and bodies of water along with U.S. states. To distinguish between these areas, a separate `location_type` column was created to classify each `state` name as either a state, territory, or body of water. All of the unique `state` values were inspected, and territories and bodies of water were manually extracted and assigned to their respective location types. Everything else was classified as a state, including District of Columbia (DC), and upon inspection, the abbreviation "IL" was standardized to "Illinois".
-
-Once these changes were made and the data was standardized, the chosen variables and tables that were defined in the database schema were created and loaded into the SQL `storm_events` database.
-
-### Data Validation
-Once the database was loaded, a few validation checks were performed using Python's `assert` statements to verify that the information was processed, loaded, and stored properly. The checks included verifying that:  
-- the number of rows loaded in each main database table matched the raw files it came from
-- each fatality in the `fatalities` table corresponded to an existing event in the `events` table
-- the reported crop and property damage values were not negative and of the floating-point data type
-- there was no event recorded that had an end date set to before the event began
-- the total count of fatalities for an event based on the `fatalities` tablematched the total direct and indirect fatalities recorded for the event in the `events` table
-- the location coordinates for longitude and latitude in the `locations` table were in the correct ranges of -180 to 180 for longitude and -90 to 90 for latitude
-
-## Data Querying
-To get structured data and outputs from the SQL database, queries were defined to obtain relevant information for the project's research questions. The queries used some summary functions like `COUNT()`, `SUM()`, and `AVG()` along with `GROUP BY` and `JOIN` operations to summarize the information from the tables. Each query returned data that corresponded to a specific research focus, including information related to yearly and seasonal event frequencies, property and crop damages for different event types, and fatalities and fatality locations for different event types. The queries defined in the `queries.sql` file were executed in the `query_results.ipynb` notebook to save each result to its own data frame and separate CSV file. As a result, the queries obtained the main data from the SQL database so that it could be analyzed further during the analysis. An important part of this step was making sure the queries were efficient in obtaining the data. As a result, indexing was implemented to show how the way a query found information could differ. For example, when counting fatalities by each event type, the query was first performed without any indexes, and the `EXPLAIN QUERY PLAN` command showed that the execution used a full table scan to search the fatalities table for the data (`SCAN f`). However, when indexes were created on the `events.type_id` column and the `fatalities.event_id` column, the query plan showed that the query searched using indexes instead (`SCAN f USING COVERING INDEX idx_fatalities_event_id`). Similar results occurred when finding the locations of fatalities for each event type. The initial plan showed a full table scan of the fatalities table (`SCAN f`), but after creating a joint index on `fatalities(event_id, fatality_location)`, the query plan showed the index was used to find the matching records (`SCAN f USING COVERING INDEX idx_fatalities_event_loc`). Lastly, another way to efficiently find information from a database is through a parameterized query, where a placeholder indicates fields for a user to define exactly what information they need. A parameterized query was implemented here to allow a limited number of events to be found based on a user-specified event type, state name, and limit. For example, it can find up to ten Flood events in New Jersey, and output each event's ID, beginning datetime, and narrative description. Though, the event narrative column in the original datasets had some missing values which were kept as null values, so the query results may also report null narratives.
+Before loading the data into the database, some cleaning steps were performed to standardize the data and make it consistent with the defined schema. First, damage values were reported as strings and many values had units to indicate their amounts, like "K" for thousands, "M" for millions, and "B" for billions. To standardize this into numeric amounts, each reported value was separated into its numeric componenet and unit component (if it had one). The units were then mapped to their multipliers (ex. K to 1000), and the numeric components were multiplied by these values and cast as floating-point numbers so they could be compared. Then, the date and time information stored in `begin_date_time` and `end_date_time` was converted to a datetime object in the form `YYYY-MM-DD HH:MM:SS` so that all dates and times were standardized and sortable, which is important for comparing when events occurred. Also, the datetime for each event was reported with the time zone for where the event occurred. These time zones were noted in the `cz_timezone` column, but as a string of the timezone and its numeric offset from UTC. As a result, `cz_timezone` was converted to an integer representing the UTC offeset by extracting the number from the timezone string (ex. -6 from "CST-6"). Lastly, the `state` variable contains the general region where an event occurred, and includes U.S. territories and bodies of water along with U.S. states. To distinguish between these areas, a separate `location_type` column was created to classify each `state` name as either a state, territory, or body of water. All of the unique `state` values were inspected, and territories and bodies of water were manually extracted and assigned to their respective location types. Everything else was classified as a state, including District of Columbia (DC), and upon inspection, the abbreviation "IL" was standardized to "Illinois". Once these changes were made and the data was standardized, the chosen variables and tables that were defined in the database schema were created and loaded into the SQL `storm_events` database.
 
 ## Research Questions and Analysis
-The data obtained from the queries was used to analyze the patterns and impacts of heat-related events (Heat, Excessive Heat, Drought, and Wildfire) in the United States from 2010 to 2014. An important clarification here is that "Heat" and "Excessive Heat" are defined differently according to the NOAA based on the severity of the conditions and the local/advisory thresholds. Both events involve above-normal temperatures and humidity levels, but "Excessive Heat" refers to conditions that are more severe and meet or exceed locally established excessive heat warning thresholds while "Heat" refers to conditions that meet or exceed heat advisory thresholds (CITATION). These thresholds also differ by location and region rather than following a standard nationwide threshold. As a result, "Heat" and "Excessive Heat" are treated as separate event types and analyzed independently in the project.
+The data obtained from the queries (Appendix C) was used to analyze the patterns and impacts of heat-related events (Heat, Excessive Heat, Drought, and Wildfire) in the United States from 2010 to 2014. An important clarification here is that "Heat" and "Excessive Heat" are defined differently according to the NOAA based on the severity of the conditions and the local/advisory thresholds. Both events involve above-normal temperatures and humidity levels, but "Excessive Heat" refers to conditions that are more severe and meet or exceed locally established excessive heat warning thresholds while "Heat" refers to conditions that meet or exceed heat advisory thresholds (CITATION). These thresholds also differ by location and region rather than following a standard nationwide threshold. As a result, "Heat" and "Excessive Heat" are treated as separate event types and analyzed independently in the project.
 
 ### Question 1: How do heat-related event records (Heat, Excessive Heat, Drought, and Wildfire) change across the period 2010 to 2014, and how does each event type vary with seasonal changes or U.S. location types?
 To understand the pattern of these four head-related events over the five-year period, and see how they varied seasonally and based on locations, a few summary tables and figures were created. Table 1 shows how the frequency of each heat-related event type changes over the years from 2010 to 2014. Based on this output, it appears Drought events were occurred most often with 23,129 total records, with peak records in 2012. The frequency of drought events increased significantly from 2010 to 2012 from only 1,518 records to 7,903 records, but then declined in 2013 and 2014. Excessive Heat and Heat events had somewhat similar patterns with peaks recorded in 2011 and 2012, respectively. Interestingly, Excessive Heat hit a peak of 1,698 records in 2011, but then declined significantly in the following years to 83 records in 2014. This was also seen in Heat events, which peaked at 1,633 records in 2012 but then declined to 181 records in 2014. Wildfire records seemed to fluctuate over the five-year period with a peak frequency of 856 records in 2011. These results show that the frequency of the heat-related event types varied from year to year rather than showing a strict increase in occurrance. It is also worth noting that Drought events have significantly more records than the other three types in this five-year period, so comparing the impacts of each event type may be difficult.
@@ -181,7 +167,72 @@ CREATE TABLE IF NOT EXISTS locations (
 );
 ```
 
-## B: SQL Queries
+## B: Data Validation
+Once the database was loaded, a few validation checks were performed using Python's `assert` statements to verify that the information was processed, loaded, and stored properly. The checks included verifying that:  
+
+- the number of rows loaded in each main database table matched the raw files it came from
+- each fatality in the `fatalities` table corresponded to an existing event in the `events` table
+- the reported crop and property damage values were not negative and of the floating-point data type
+- there was no event recorded that had an end date set to before the event began
+- the total count of fatalities for an event based on the `fatalities` tablematched the total direct and indirect fatalities recorded for the event in the `events` table
+- the location coordinates for longitude and latitude in the `locations` table were in the correct ranges of -180 to 180 for longitude and -90 to 90 for latitude
+
+```python
+# 1. Check if the number of rows loaded in each main table matches its raw files
+def check_rows(con):
+   tables = ["events", "fatalities", "locations"]
+   dfs = [all_details, all_fatal, all_loc]
+   for table, df in zip(tables, dfs):
+      table_df = pd.read_sql(f"SELECT * FROM {table}", con)
+      assert len(table_df) == len(df), f"Length of SQL table \"{table}\" does not match length of DataFrame."
+
+# 2. Check if each fatality corresponds to an existing event in the events table
+def check_fatalities(con):
+      fatalities = pd.read_sql("SELECT event_id FROM fatalities", con)
+      events = pd.read_sql("SELECT event_id FROM events", con)
+      for event_id in fatalities["event_id"]:
+          assert event_id in events["event_id"].values, f"Fatality event_id {event_id} does not exist in the events table."
+
+# 3. Check that damage values are not negative and are all floats (no strings)
+def check_damage_values(con):
+   damage_df = pd.read_sql("SELECT damage_property, damage_crops FROM events", con)
+   damage_df_cleaned = damage_df.dropna(subset=["damage_property", "damage_crops"])
+   for i, row in damage_df_cleaned.iterrows():
+      assert row["damage_property"] >= 0, "Damage property value is negative"
+      assert row["damage_crops"] >= 0, "Damage crops value is negative"
+      
+      assert isinstance(row["damage_property"], float), "Damage property value is not a float"
+      assert isinstance(row["damage_crops"], float), "Damage crops value is not a float"
+
+# 4. Check that no event ends before it begins
+def check_event_dates(con):
+   events_table = pd.read_sql("SELECT begin_date_time, end_date_time FROM events", con)
+   begin = pd.to_datetime(events_table["begin_date_time"])
+   end = pd.to_datetime(events_table["end_date_time"])
+   wrong = sum(begin > end)
+   assert wrong == 0, "Event ends before it begins."
+
+# 5. Check that the count of fatalities for an event matches the deaths recorded for the event
+def check_fatalities_count(con):
+   events_table = pd.read_sql("SELECT event_id, deaths_direct, deaths_indirect FROM events", con)
+   fatalities_table = pd.read_sql("SELECT event_id FROM fatalities", con)
+   for i, event in events_table.iterrows():
+      event_deaths = event["deaths_direct"] + event["deaths_indirect"]
+      fatalities_count = len(fatalities_table[fatalities_table["event_id"]==event["event_id"]])
+      assert event_deaths == fatalities_count, "Count of fatalities does not match deaths recorded in the event."
+
+# 6. Check that the location coordinates are in the correct ranges
+def check_location_coordinates(con):
+   locations_table = pd.read_sql("SELECT latitude, longitude FROM locations", con)
+   for i, location in locations_table.iterrows():
+    assert -90 <= location["latitude"] <= 90, "Latitude is outside of valid -90 to 90 range."
+    assert -180 <= location["longitude"] <= 180, "Longitude is outside of valid -180 to 180 range."
+```
+
+## C: SQL Queries
+To get structured data and outputs from the SQL database, queries were defined to obtain relevant information for the project's research questions. The queries used some summary functions like `COUNT()`, `SUM()`, and `AVG()` along with `GROUP BY` and `JOIN` operations to summarize the information from the tables. Each query returned data that corresponded to a specific research focus, including information related to yearly and seasonal event frequencies, property and crop damages for different event types, and fatalities and fatality locations for different event types. The queries defined in the `queries.sql` file were executed in the `query_results.ipynb` notebook to save each result to its own data frame and separate CSV file. As a result, the queries obtained the main data from the SQL database so that it could be analyzed further during the analysis. An important part of this step was making sure the queries were efficient in obtaining the data. As a result, indexing was implemented to show how the way a query found information could differ. For example, when counting fatalities by each event type, the query was first performed without any indexes, and the `EXPLAIN QUERY PLAN` command showed that the execution used a full table scan to search the fatalities table for the data (`SCAN f`). However, when indexes were created on the `events.type_id` column and the `fatalities.event_id` column, the query plan showed that the query searched using indexes instead (`SCAN f USING COVERING INDEX idx_fatalities_event_id`). Similar results occurred when finding the locations of fatalities for each event type. The initial plan showed a full table scan of the fatalities table (`SCAN f`), but after creating a joint index on `fatalities(event_id, fatality_location)`, the query plan showed the index was used to find the matching records (`SCAN f USING COVERING INDEX idx_fatalities_event_loc`). Lastly, another way to efficiently find information from a database is through a parameterized query, where a placeholder indicates fields for a user to define exactly what information they need. A parameterized query was implemented here to allow a limited number of events to be found based on a user-specified event type, state name, and limit. For example, it can find up to ten Flood events in New Jersey, and output each event's ID, beginning datetime, and narrative description. Though, the event narrative column in the original datasets had some missing values which were kept as null values, so the query results may also report null narratives.
+
+
 ```sql
 -- Event-related queries
 
@@ -237,7 +288,8 @@ JOIN events e ON f.event_id = e.event_id JOIN event_types t ON e.type_id = t.typ
 GROUP BY t.event_type, f.fatality_location ORDER BY fatality_count DESC;
 ```
 
-## C: Supplementary Tables
+
+## D: Supplementary Tables
 question 2 table: 
     
 {{< include data/tables/heat_events_damage.md >}}

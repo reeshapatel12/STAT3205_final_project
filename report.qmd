@@ -6,6 +6,7 @@ format:
     pdf: 
         fontsize: 10pt
         fig-pos: H
+        margin-bottom: 0.7in
 ---
 ## Executive Summary
 ### AI Declaration
@@ -96,9 +97,13 @@ There are a few limitations of the data and this analysis that should be taken i
 
 ### References
 "Extreme Heat." *US EPA*, 18 Aug. 2026, https://www.epa.gov/climatechange-science/extreme-heat.  
+
 Murphy, John D. *NATIONAL WEATHER SERVICE INSTRUCTION 10-1605.* Uploaded by G. Strassberg, 26 July 2021, https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf.  
+
 *Storm Events Database.* https://www.ncei.noaa.gov/access/storm-events-database/.  
+
 *Storm Data Bulk Data Format.* National Centers for Environmental Information (NCEI), https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf.  
+
 "The Global Climate 2011-2020: A Decade of Acceleration." *World Meteorological Organization*, 12 Mar. 2026, https://wmo.int/resources/publication-series/state-of-global-climate-decadal-reports/global-climate-2011-2020-decade-of-acceleration. 
 
 # Appendix
